@@ -4,6 +4,8 @@ using UnityEngine.InputSystem;
 public class playerMovement : MonoBehaviour
 {
     private Rigidbody rb;
+
+   
     private float movementX;
     private float movementY;
     public float speed = 10;

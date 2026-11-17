@@ -23,6 +23,7 @@ public class PlayerHealth : MonoBehaviour
     [Header("Restart Delay")]
     public float restartDelay = 1.0f; // seconds of delay before restarting the scene after death
     private bool isDead = false;
+    AudioManager audioManager;
 
     public CameraShake cameraShake;
     void Start()
@@ -71,6 +72,15 @@ public class PlayerHealth : MonoBehaviour
         {
             StartCoroutine(FlashRoutine());
         }
+        GameObject audioObj = GameObject.FindGameObjectWithTag("Audio");
+        if (audioObj != null)
+        {
+            AudioManager am = audioObj.GetComponent<AudioManager>();
+            if (am != null && am.LevelFailedSound != null)
+            {
+                am.PlaySFX(am.OuchSound);
+            }
+        }
 
         if (currentHealth <= 0)
         {
@@ -94,10 +104,24 @@ public class PlayerHealth : MonoBehaviour
     {
         isDead = true;
         Debug.Log("Game Over!");
-
-        if (manager != null)
+        GameObject audioObj = GameObject.FindGameObjectWithTag("Audio");
+        if (audioObj != null)
         {
-            manager.GameOver(); // Show Game Over UI
+            AudioManager am = audioObj.GetComponent<AudioManager>();
+            if (am != null && am.LevelFailedSound != null)
+            {
+                am.PlaySFX(am.LevelFailedSound);
+            }
+            AudioSource bgmSource = audioObj.GetComponent<AudioSource>();
+            if (bgmSource != null)
+            {
+                bgmSource.Stop();
+            }
+
+            if (manager != null)
+            {
+                manager.GameOver(); // Show Game Over UI
+            }
         }
     }
 

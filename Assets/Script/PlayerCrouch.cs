@@ -3,34 +3,68 @@ using UnityEngine.InputSystem;
 
 public class PlayerCrouch : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [Header("Crouch Settings")]
+    public float crouchingSpeed = 15f;
+    public float crouchRadius = 0.25f; // The smaller radius when crouching
+    private float normalRadius;
 
-    public float CrouchingSpeed { get; set; } = 15f;
-    public float FlattenSphere { get; set; } = 0.5f;
-
-    private float originalScaleY = 1f;
+    private SphereCollider sphereCollider;
+    private Vector3 normalCenter;
+    private Vector3 crouchCenter;
+    private float normalScaleY;
+    private bool wasCrouching = false;
+    AudioManager audioManager;
+    private void Awake()
+    {
+        GameObject audioObj = GameObject.FindGameObjectWithTag("Audio");
+        if (audioObj != null)
+        {
+            audioManager = audioObj.GetComponent<AudioManager>();
+        }
+    }
     void Start()
     {
-        originalScaleY = transform.localScale.y;
+        sphereCollider = GetComponent<SphereCollider>();
+        if (sphereCollider != null)
+        {
+            normalRadius = sphereCollider.radius;
+            normalCenter = sphereCollider.center;
+            normalScaleY = transform.localScale.y;
+
+            // Shift the collider center downward so the bottom stays locked to the ground
+            float radiusDifference = normalRadius - crouchRadius;
+            crouchCenter = new Vector3(normalCenter.x, normalCenter.y - radiusDifference, normalCenter.z);
+            
+        }
     }
 
-    // Update is called once per frame
     void Update()
     {
-        if(Keyboard.current.shiftKey.IsPressed())
+        if (Keyboard.current == null || sphereCollider == null) return;
+
+        bool isCrouching = Keyboard.current.shiftKey.IsPressed(); //
+
+        if (isCrouching && !wasCrouching)
         {
-            transform.localScale = Vector3.Lerp(transform.localScale, new Vector3(1f, FlattenSphere, 1f), Time.deltaTime * CrouchingSpeed); 
+            if (audioManager != null && audioManager.crouchSound != null)
+            {
+                audioManager.PlaySFX(audioManager.crouchSound);
+            }
         }
+        wasCrouching = isCrouching;
+
+        // Target values based on whether Shift is held
+        float targetRadius = isCrouching ? crouchRadius : normalRadius;
+        Vector3 targetCenter = isCrouching ? crouchCenter : normalCenter;
+        float targetScaleY = isCrouching ? 0.5f : normalScaleY;
+
+        // Smoothly transition the collider size and visual scale
+        sphereCollider.radius = Mathf.Lerp(sphereCollider.radius, targetRadius, Time.deltaTime * crouchingSpeed);
+        sphereCollider.center = Vector3.Lerp(sphereCollider.center, targetCenter, Time.deltaTime * crouchingSpeed);
+
+        Vector3 currentScale = transform.localScale;
+        currentScale.y = Mathf.Lerp(currentScale.y, targetScaleY, Time.deltaTime * crouchingSpeed);
+        transform.localScale = currentScale; 
         
-        if(transform.localScale.y < originalScaleY && !Keyboard.current.shiftKey.IsPressed())
-        {
-            RestorePlayerSize();
-        }
-
-    }
-
-    void RestorePlayerSize()
-    {
-        transform.localScale = Vector3.Lerp(transform.localScale, new Vector3(1f, originalScaleY, 1f), Time.deltaTime * CrouchingSpeed);
     }
 }

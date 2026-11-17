@@ -12,7 +12,16 @@ public class PlayerJump : MonoBehaviour
     private float holdTimer = 0f;
     private bool isJumping = false;
     private bool isGrounded = true;
-
+    AudioManager audioManager;
+    private void Awake()
+    {
+        // Find the audio manager anywhere in the scene using your "Audio" tag
+        GameObject audioObj = GameObject.FindGameObjectWithTag("Audio");
+        if (audioObj != null)
+        {
+            audioManager = audioObj.GetComponent<AudioManager>();
+        }
+    }
     void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -25,10 +34,17 @@ public class PlayerJump : MonoBehaviour
         // 1. First frame Space is pressed -> Instant jump impulse
         if (Keyboard.current.spaceKey.wasPressedThisFrame && isGrounded)
         {
+            // PLAY SOUND ONLY HERE (Once when the jump starts)
+            if (audioManager != null && audioManager.jumpSound != null)
+            {
+                audioManager.PlaySFX(audioManager.jumpSound);
+            }
+
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
             isJumping = true;
             isGrounded = false;
             holdTimer = 0f;
+
         }
 
         // 2. Track hold time up to 0.8 seconds
@@ -46,7 +62,8 @@ public class PlayerJump : MonoBehaviour
         {
             isJumping = false;
         }
-    }
+    
+}
 
     void FixedUpdate()
     {
@@ -55,11 +72,13 @@ public class PlayerJump : MonoBehaviour
         {
             rb.AddForce(Vector3.up * holdBoost, ForceMode.Force);
         }
+        
     }
 
     // Automatically detects when the ball lands back on the platform
     private void OnCollisionEnter(Collision collision)
-    {
+    { 
+       
         isGrounded = true;
         isJumping = false;
     }
