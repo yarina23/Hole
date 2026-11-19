@@ -5,7 +5,7 @@ public class WallMovement : MonoBehaviour
     [SerializeField] private GameObject target;
     AudioManager audioManager;
     private bool hasPassed = false;
-
+    public ScoreManager scoreManager;
     void Start()
     {
         GameObject audioObj = GameObject.FindGameObjectWithTag("Audio");
@@ -25,7 +25,7 @@ public class WallMovement : MonoBehaviour
 
         transform.position = Vector3.MoveTowards(transform.position, target.transform.position, 1.5f * Time.deltaTime);
 
-        // TRIGGER SOONER: Add a small buffer (e.g., + 1.0f or + 2.0f) so it plays as it reaches the player
+        
         if (!hasPassed && transform.position.z <= target.transform.position.z + 1.5f)
         {
             hasPassed = true;
@@ -33,6 +33,11 @@ public class WallMovement : MonoBehaviour
             if (audioManager != null && audioManager.NextWallSound != null)
             {
                 audioManager.PlaySFX(audioManager.NextWallSound);
+            }
+            ScoreManager sm = FindFirstObjectByType<ScoreManager>();
+            if (sm != null)
+            {
+                sm.ChangeScore(1);
             }
         }
     }

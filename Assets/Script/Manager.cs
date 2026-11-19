@@ -9,6 +9,7 @@ public class Manager : MonoBehaviour
     public GameObject gameOverUI;
 
     public TMP_Text messageTextUI; 
+    public ScoreManager scoreManager;
     [TextArea]
     public string messageToShow = "You're asking too much of me :)))";
     void Start()
@@ -26,6 +27,7 @@ public class Manager : MonoBehaviour
         if (gameOverUI != null)
         {
             gameOverUI.SetActive(true);
+            scoreManager.HighscoreUpdate();
         }
 
         // Deactivates the player object
