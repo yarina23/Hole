@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-
+using Abertay.Analytics;
 public class PlayerJump : MonoBehaviour
 {
     [Header("Jump Settings")]
@@ -45,6 +45,12 @@ public class PlayerJump : MonoBehaviour
             isGrounded = false;
             holdTimer = 0f;
 
+            AnalyticsManager.SendCustomEvent("PlayerJump", new System.Collections.Generic.Dictionary<string, object>
+            {
+                { "jumpForce", jumpForce },
+                { "holdBoost", holdBoost },
+                { "maxHoldTime", maxHoldTime }
+            });
         }
 
         // 2. Track hold time up to 0.8 seconds
