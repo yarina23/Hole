@@ -12,12 +12,18 @@ public class Manager : MonoBehaviour
     public ScoreManager scoreManager;
     [TextArea]
     public string messageToShow = "You're asking too much of me :)))";
+    public GameObject tutorialUI;
+    private const string HideTutorialKey = "HideTutorialOnRestart";
     void Start()
     {
         // Ensure UI is hidden at the start of the game
         if (gameOverUI != null)
         {
             gameOverUI.SetActive(false);
+        }
+        if (PlayerPrefs.GetInt(HideTutorialKey, 0) == 1 && tutorialUI != null)
+        {
+            tutorialUI.SetActive(false);
         }
     }
 
@@ -39,17 +45,23 @@ public class Manager : MonoBehaviour
 
     public void RestartGame()
     {
-        // 1. CRITICAL: Unfreeze time in case it was paused on death
-        Time.timeScale = 1f;
+        PlayerPrefs.SetInt(HideTutorialKey, 1);
+        PlayerPrefs.Save();
+        if (tutorialUI != null)
+        {
+            tutorialUI.SetActive(false); //make tutorial go poof after you lose once
+        }
+        
+        Time.timeScale = 1f; 
 
-        // 2. Reloads the active scene safely
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+      
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name); //current scebe 
     }
     public void QuitGame()
     {
 
-        // Closes the built game (.exe)
-        Application.Quit();
+        
+        Application.Quit(); //ctrl alt del :))
 
         // If we are testing inside the Unity Editor, stop Play Mode so it feels like it quit
 #if UNITY_EDITOR
@@ -60,11 +72,11 @@ public class Manager : MonoBehaviour
     {
         if (messageTextUI != null)
         {
-            // Turn the text object on if it was hidden
-            messageTextUI.gameObject.SetActive(true);
+            
+            messageTextUI.gameObject.SetActive(true); //if hidden, not hidden anymore
 
-            // Set the words
-            messageTextUI.text = messageToShow;
+           
+            messageTextUI.text = messageToShow; //show me text
         }
     }
     }

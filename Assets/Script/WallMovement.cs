@@ -3,9 +3,15 @@ using UnityEngine;
 public class WallMovement : MonoBehaviour
 {
     [SerializeField] private GameObject target;
+
+    [Header("Score Speed Progression")]
+    public float baseSpeed = 1.5f;
+    public float speedIncreasePerPoint = 0.10f; // How much faster walls get per wall passed
+    public float maxWallSpeed = 8f;
+
     AudioManager audioManager;
     private bool hasPassed = false;
-    public ScoreManager scoreManager;
+
     void Start()
     {
         GameObject audioObj = GameObject.FindGameObjectWithTag("Audio");
@@ -23,9 +29,20 @@ public class WallMovement : MonoBehaviour
     {
         if (target == null) return;
 
-        transform.position = Vector3.MoveTowards(transform.position, target.transform.position, 1.5f * Time.deltaTime);
+        ScoreManager sm = FindFirstObjectByType<ScoreManager>();
+        int score = sm != null ? sm.currentScore : 0;
 
-        
+        float currentWallSpeed = Mathf.Min(
+            baseSpeed + (score * speedIncreasePerPoint),
+            maxWallSpeed
+        );
+
+        transform.position = Vector3.MoveTowards(
+            transform.position,
+            target.transform.position,
+            currentWallSpeed * Time.deltaTime
+        );
+
         if (!hasPassed && transform.position.z <= target.transform.position.z + 1.5f)
         {
             hasPassed = true;
@@ -34,7 +51,7 @@ public class WallMovement : MonoBehaviour
             {
                 audioManager.PlaySFX(audioManager.NextWallSound);
             }
-            ScoreManager sm = FindFirstObjectByType<ScoreManager>();
+
             if (sm != null)
             {
                 sm.ChangeScore(1);

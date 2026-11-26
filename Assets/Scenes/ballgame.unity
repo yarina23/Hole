@@ -403,7 +403,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43ad33b19b50f0a438230d216a0e9dff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  speed: 7
+  speed: 10
+  crouchMoveSpeed: 3
+  isCrouching: 1
 --- !u!114 &175630515
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -637,6 +639,57 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+--- !u!1 &254428348
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 254428350}
+  - component: {fileID: 254428349}
+  m_Layer: 0
+  m_Name: Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &254428349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 254428348}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 965d9b3d8c38c8243875b54ba2eb32da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Manager
+  respawnPoint: {fileID: 363119623}
+  player: {fileID: 175630509}
+  gameOverUI: {fileID: 1739074081}
+  messageTextUI: {fileID: 1206810387}
+  scoreManager: {fileID: 1377188230}
+  messageToShow: You're asking too much of me :)))
+  tutorialUI: {fileID: 1206810385}
+--- !u!4 &254428350
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 254428348}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 593.9257, y: 0, z: 3454.811}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &269087034
 GameObject:
   m_ObjectHideFlags: 0
@@ -1667,6 +1720,7 @@ MonoBehaviour:
   messageToShow: 'You''re asking too much from me :))))))
 
 '
+  tutorialUI: {fileID: 0}
 --- !u!4 &928845615
 Transform:
   m_ObjectHideFlags: 0
@@ -1897,7 +1951,9 @@ MonoBehaviour:
   - {fileID: 5178684476933755374, guid: 2ba0b47fd9b528048854490b420f8cac, type: 3}
   - {fileID: 4213499273308784133, guid: c82b392bc7392264f984731db936cb84, type: 3}
   - {fileID: 7009802935849426090, guid: 51234e85b33a3824596a2c9a5ab2d0b0, type: 3}
-  spawnInterval: 6
+  baseSpawnInterval: 6
+  intervalDecreasePerPoint: 0.15
+  minSpawnInterval: 1.8
 --- !u!4 &971700310
 Transform:
   m_ObjectHideFlags: 0
@@ -3681,4 +3737,5 @@ SceneRoots:
   - {fileID: 971700310}
   - {fileID: 1750168154}
   - {fileID: 446173424}
+  - {fileID: 254428350}
   - {fileID: 1377188231}

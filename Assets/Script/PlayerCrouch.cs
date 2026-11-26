@@ -14,6 +14,9 @@ public class PlayerCrouch : MonoBehaviour
     private float normalScaleY;
     private bool wasCrouching = false;
     AudioManager audioManager;
+    private playerMovement playerMovement;
+
+   
     private void Awake()
     {
         GameObject audioObj = GameObject.FindGameObjectWithTag("Audio");
@@ -24,6 +27,7 @@ public class PlayerCrouch : MonoBehaviour
     }
     void Start()
     {
+        playerMovement = GetComponent<playerMovement>();
         sphereCollider = GetComponent<SphereCollider>();
         if (sphereCollider != null)
         {
@@ -50,6 +54,10 @@ public class PlayerCrouch : MonoBehaviour
             {
                 audioManager.PlaySFX(audioManager.crouchSound);
             }
+        }
+        if (playerMovement != null)
+        {
+            playerMovement.isCrouching = isCrouching;
         }
         wasCrouching = isCrouching;
 

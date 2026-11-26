@@ -12,7 +12,10 @@ public class WallSpawner : MonoBehaviour
     public GameObject[] randomWalls;
 
     [Header("Timing & Position")]
-    public float spawnInterval = 6.0f;
+    public float baseSpawnInterval = 6.0f;
+    public float intervalDecreasePerPoint = 0.15f; // How many seconds shorter per wall passed
+    public float minSpawnInterval = 1.8f; // Fastest possible spawn rate (floor)
+
     private float timer = 0f;
     private int tutorialIndex = 0;
 
@@ -23,9 +26,17 @@ public class WallSpawner : MonoBehaviour
 
     void Update()
     {
+        ScoreManager sm = FindFirstObjectByType<ScoreManager>();
+        int score = sm != null ? sm.currentScore : 0;
+
+        float currentSpawnInterval = Mathf.Max(
+            baseSpawnInterval - (score * intervalDecreasePerPoint),
+            minSpawnInterval
+        );
+
         timer += Time.deltaTime;
 
-        if (timer >= spawnInterval)
+        if (timer >= currentSpawnInterval)
         {
             SpawnNextWall();
             timer = 0f;
