@@ -1950,7 +1950,8 @@ MonoBehaviour:
   - {fileID: 1534411265369827755, guid: 5f19b076fe9173e4f97422189079b50a, type: 3}
   - {fileID: 5178684476933755374, guid: 2ba0b47fd9b528048854490b420f8cac, type: 3}
   - {fileID: 4213499273308784133, guid: c82b392bc7392264f984731db936cb84, type: 3}
-  - {fileID: 7009802935849426090, guid: 51234e85b33a3824596a2c9a5ab2d0b0, type: 3}
+  - {fileID: 1851568487469313947, guid: c12f2f0350d78344eb904554a2340ff7, type: 3}
+  - {fileID: 8264844512787150200, guid: 3e54acd8d8bba6c4ca943b2e41720435, type: 3}
   baseSpawnInterval: 6
   intervalDecreasePerPoint: 0.15
   minSpawnInterval: 1.8
